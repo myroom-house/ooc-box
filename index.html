@@ -97,7 +97,7 @@ function render() {
   $('chips').innerHTML = list.map(c => `<button class="chip${c === filter ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   const q = $('q').value.trim().toLowerCase();
   const shown = items.filter(i => (filter === '전체' || (i.cat || '').trim() === filter) &&
-    (!q || [i.title, i.body, i.cat, i.note, i.review, (i.vers || []).map(v => v.t + ' ' + v.b).join(' ')].join(' ').toLowerCase().includes(q)));
+    (!q || [i.title, i.body, i.cat, i.note, (i.vers || []).map(v => v.t + ' ' + v.b).join(' ')].join(' ').toLowerCase().includes(q)));
   $('count').textContent = items.length + '개';
   $('list').innerHTML = !shown.length ? `<div class="empty">${items.length ? '찾는 OOC가 없어요' : '아직 OOC가 없어요'}</div>` : shown.map(i => {
     const b = bodyOf(i), s = swapped[i.id + ':' + vi(i)] || {}, r = Math.max(0, Math.min(5, +i.rating || 0));
@@ -108,7 +108,7 @@ function render() {
       ${hasVers(i) ? `<div class="vtabs">${i.vers.map((v, k) => `<button class="vt${k === vi(i) ? ' on' : ''}" data-a="ver" data-k="${k}">ver${k + 1}${v.t ? ' · ' + esc(v.t) : ''}</button>`).join('')}</div>` : ''}
       <p class="body${open.has(i.id) ? ' open' : ''}">${isSite(i) ? linkify(b) : esc(b)}</p>
       ${b.split('\n').length > 6 || b.length > 220 ? `<button class="more" data-a="more">${open.has(i.id) ? '접기 ▲' : '펼치기 ▼'}</button>` : ''}
-      ${r || i.review ? `<div class="rv">${r ? `<div class="stars" aria-label="별점 ${r}점"><b>${'★'.repeat(r)}</b>${'☆'.repeat(5 - r)}<small>${r}/5</small></div>` : ''}${i.review ? `<p class="rvtxt">${esc(i.review)}</p>` : ''}</div>` : ''}
+      ${r ? `<div class="rv"><div class="stars" aria-label="별점 ${r}점"><b>${'★'.repeat(r)}</b>${'☆'.repeat(5 - r)}<small>${r}/5</small></div></div>` : ''}
       <div class="cbtns">
         <button class="copy" data-a="copy">복사</button>
         ${isSite(i) && firstUrl(b) ? `<a href="${esc(firstUrl(b))}" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>` :

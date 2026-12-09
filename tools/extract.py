@@ -23,8 +23,6 @@ for i in state.get("items", []):
          "note": i.get("note", ""), "body": i.get("body", ""), "fav": bool(i.get("fav"))}
     if i.get("rating"):
         o["rating"] = i["rating"]
-    if i.get("review"):
-        o["review"] = i["review"]
     if isinstance(i.get("vers"), list) and len(i["vers"]) > 1:
         o["vers"] = [{"t": v.get("t", ""), "b": v.get("b", "")} for v in i["vers"]]
     items.append(o)
