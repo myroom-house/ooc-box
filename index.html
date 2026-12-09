@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OOC 보관함</title>
+<meta name="description" content="좋아하는 OOC를 모아둔 보관함. 카드를 눌러 복사해서 써요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0d);--dot:light-dark(#bfe6fb,#1d3b4d);--card:light-dark(#ffffff,#141618);--ink:light-dark(#111111,#f5f7f8);--soft:light-dark(#5c6166,#a5adb3);--line:light-dark(#111111,#e9eef1);--sky:light-dark(#8fd3f7,#7cc8f2);--acc2:light-dark(#e8f6fe,#16303d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle,var(--dot) 1.6px,transparent 2px) 0 0/20px 20px fixed,var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,5.5vw,42px)/1.1 Pretendard,sans-serif;letter-spacing:-1px;margin:0}
+h1 small{font:500 15px Pretendard,sans-serif;color:var(--soft);margin-left:8px;letter-spacing:0}
+.search{width:100%;margin-top:18px;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.chip.on{background:var(--sky);color:#111}
+.list{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));grid-auto-rows:2px;column-gap:14px;align-items:start}
+.list>*{margin-bottom:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 16px 12px;display:grid;gap:8px;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:13px;font-weight:700;background:var(--sky);color:#111;border:1.5px solid var(--line);padding:2px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav{font-size:20px;color:var(--sky);-webkit-text-stroke:1px var(--line)}
+.card h2{margin:0;font-size:18px;line-height:1.3}
+.note{margin:-4px 0 0;font-size:14px;color:var(--soft)}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap}
+.vt{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:600;text-align:left}
+.vt.on{background:var(--sky);color:#111}
+.body{margin:0;white-space:pre-wrap;word-break:break-word;font-size:15px;opacity:.88;max-height:9.6em;overflow:hidden}
+.body.open{max-height:none}
+.body a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:3px;text-underline-offset:3px;word-break:break-all}
+.more{border:0;background:none;color:var(--soft);font-size:13px;padding:2px 0;justify-self:start;min-height:28px}
+.rv{display:grid;gap:4px;background:var(--acc2);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px}
+.stars{font-size:20px;letter-spacing:2px;color:var(--soft)}
+.stars b{color:var(--sky);-webkit-text-stroke:1px var(--line);font-weight:400}
+.stars small{font-size:13px;letter-spacing:0;margin-left:6px;font-weight:600}
+.rvtxt{margin:0;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.cbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-top:2px dashed var(--sky);padding-top:10px}
+.cbtns button,.cbtns a{min-height:34px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.cbtns .copy{background:var(--sky);color:#111;padding:0 16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:48px 16px;border:2px dashed var(--line);border-radius:20px;background:var(--card)}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--soft)}
+.foot span{background:var(--card);padding:2px 8px;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);border:2px solid var(--sky);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>OOC 보관함<small id="count"></small></h1>
+  <input class="search" id="q" type="search" placeholder="제목·내용·분류로 찾기" aria-label="검색">
+  <div class="chips" id="chips"></div>
+</header>
+<main class="list" id="list"><div class="empty">불러오는 중…</div></main>
+<div class="foot"><span id="upd"></span></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const URL_RE = /https:\/\/[^\s<>"']+[^\s<>"'.,)\]]/g;
+const firstUrl = s => (String(s).match(URL_RE) || [])[0];
+const linkify = s => esc(s).replace(URL_RE, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+const isSite = i => (i.cat || '').trim() === '사이트';
+const hasVers = i => Array.isArray(i.vers) && i.vers.length > 0;
+const npSwap = m => { const t = m.toLowerCase() === 'npc' ? 'pc' : 'npc'; return m === m.toUpperCase() ? t.toUpperCase() : m === m.toLowerCase() ? t : t[0].toUpperCase() + t.slice(1); };
+let items = [], filter = '전체';
+const open = new Set(), verIdx = {}, swapped = {};
+const vi = i => hasVers(i) ? Math.min(verIdx[i.id] || 0, i.vers.length - 1) : 0;
+const rawBody = i => hasVers(i) ? i.vers[vi(i)].b : i.body;
+function bodyOf(i) {
+  let b = rawBody(i); const s = swapped[i.id + ':' + vi(i)] || {};
+  if (s.cu) b = b.replace(/\{\{char\}\}|\{\{user\}\}/g, m => m === '{{char}}' ? '{{user}}' : '{{char}}');
+  if (s.np) b = b.replace(/(?<![A-Za-z])npc(?![A-Za-z])|(?<![A-Za-z])pc(?![A-Za-z])/gi, npSwap);
+  return b;
+}
+const cats = () => [...new Set(items.map(i => (i.cat || '').trim()).filter(Boolean))];
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1400); }
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('복사했어요!'); }
+  catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast('복사했어요!'); } catch (x) { toast('복사가 막혔어요'); } t.remove(); }
+}
+const GAP = 14;
+function masonry() { for (const el of $('list').children) el.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((el.getBoundingClientRect().height + GAP) / 2)); }
+const ro = new ResizeObserver(() => masonry()); ro.observe($('list'));
+
+function render() {
+  const list = ['전체', ...cats()];
+  if (!list.includes(filter)) filter = '전체';
+  $('chips').innerHTML = list.map(c => `<button class="chip${c === filter ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const q = $('q').value.trim().toLowerCase();
+  const shown = items.filter(i => (filter === '전체' || (i.cat || '').trim() === filter) &&
+    (!q || [i.title, i.body, i.cat, i.note, i.review, (i.vers || []).map(v => v.t + ' ' + v.b).join(' ')].join(' ').toLowerCase().includes(q)));
+  $('count').textContent = items.length + '개';
+  $('list').innerHTML = !shown.length ? `<div class="empty">${items.length ? '찾는 OOC가 없어요' : '아직 OOC가 없어요'}</div>` : shown.map(i => {
+    const b = bodyOf(i), s = swapped[i.id + ':' + vi(i)] || {}, r = Math.max(0, Math.min(5, +i.rating || 0));
+    return `<article class="card" data-id="${esc(i.id)}">
+      <div class="ctop"><span class="tag">${esc(i.cat || '분류 없음')}</span>${i.fav ? '<span class="fav" title="추천">★</span>' : ''}</div>
+      <h2>${esc(i.title)}</h2>
+      ${i.note ? `<p class="note">${esc(i.note)}</p>` : ''}
+      ${hasVers(i) ? `<div class="vtabs">${i.vers.map((v, k) => `<button class="vt${k === vi(i) ? ' on' : ''}" data-a="ver" data-k="${k}">ver${k + 1}${v.t ? ' · ' + esc(v.t) : ''}</button>`).join('')}</div>` : ''}
+      <p class="body${open.has(i.id) ? ' open' : ''}">${isSite(i) ? linkify(b) : esc(b)}</p>
+      ${b.split('\n').length > 6 || b.length > 220 ? `<button class="more" data-a="more">${open.has(i.id) ? '접기 ▲' : '펼치기 ▼'}</button>` : ''}
+      ${r || i.review ? `<div class="rv">${r ? `<div class="stars" aria-label="별점 ${r}점"><b>${'★'.repeat(r)}</b>${'☆'.repeat(5 - r)}<small>${r}/5</small></div>` : ''}${i.review ? `<p class="rvtxt">${esc(i.review)}</p>` : ''}</div>` : ''}
+      <div class="cbtns">
+        <button class="copy" data-a="copy">복사</button>
+        ${isSite(i) && firstUrl(b) ? `<a href="${esc(firstUrl(b))}" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>` :
+          `<button data-a="cu" aria-pressed="${!!s.cu}">char↔user</button><button data-a="np" aria-pressed="${!!s.np}">NPC↔PC</button>`}
+      </div>
+    </article>`;
+  }).join('');
+  for (const el of $('list').children) ro.observe(el);
+  masonry();
+}
+$('q').addEventListener('input', render);
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { filter = b.dataset.c; render(); } });
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const id = b.closest('.card').dataset.id, it = items.find(i => i.id === id), a = b.dataset.a;
+  if (a === 'copy') copyText(bodyOf(it));
+  else if (a === 'ver') { verIdx[id] = +b.dataset.k; render(); }
+  else if (a === 'more') { open.has(id) ? open.delete(id) : open.add(id); render(); }
+  else if (a === 'cu' || a === 'np') {
+    const k = id + ':' + vi(it), s = swapped[k] = swapped[k] || {};
+    const before = bodyOf(it); s[a] = !s[a];
+    if (bodyOf(it) === before) { s[a] = !s[a]; toast('바꿀 표현이 없어요'); return; }
+    render(); toast(a === 'cu' ? '{{char}}↔{{user}} 바꿨어요 (복사에 반영)' : 'NPC↔PC 바꿨어요 (복사에 반영)');
+  }
+});
+fetch('data.json?t=' + Date.now()).then(r => r.json()).then(d => {
+  items = (d.items || []).filter(i => i && i.body != null).map(i => ({ ...i, id: String(i.id) }));
+  items.sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0));
+  if (d.updated) $('upd').textContent = '마지막 업데이트 ' + new Date(d.updated).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+  render();
+}).catch(() => { $('list').innerHTML = '<div class="empty">OOC를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; });
+}
+</script>
+</body>
+</html>
