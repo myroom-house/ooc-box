@@ -20,9 +20,7 @@ for i in state.get("items", []):
     if i.get("sample"):
         continue
     o = {"id": str(i.get("id")), "title": i.get("title", ""), "cat": i.get("cat", ""),
-         "note": i.get("note", ""), "body": i.get("body", ""), "fav": bool(i.get("fav"))}
-    if i.get("rating"):
-        o["rating"] = i["rating"]
+         "note": i.get("note", ""), "body": i.get("body", "")}
     if isinstance(i.get("vers"), list) and len(i["vers"]) > 1:
         o["vers"] = [{"t": v.get("t", ""), "b": v.get("b", "")} for v in i["vers"]]
     items.append(o)

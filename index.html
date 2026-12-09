@@ -100,15 +100,15 @@ function render() {
     (!q || [i.title, i.body, i.cat, i.note, (i.vers || []).map(v => v.t + ' ' + v.b).join(' ')].join(' ').toLowerCase().includes(q)));
   $('count').textContent = items.length + '개';
   $('list').innerHTML = !shown.length ? `<div class="empty">${items.length ? '찾는 OOC가 없어요' : '아직 OOC가 없어요'}</div>` : shown.map(i => {
-    const b = bodyOf(i), s = swapped[i.id + ':' + vi(i)] || {}, r = Math.max(0, Math.min(5, +i.rating || 0));
+    const b = bodyOf(i), s = swapped[i.id + ':' + vi(i)] || {};
     return `<article class="card" data-id="${esc(i.id)}">
-      <div class="ctop"><span class="tag">${esc(i.cat || '분류 없음')}</span>${i.fav ? '<span class="fav" title="추천">★</span>' : ''}</div>
+      <div class="ctop"><span class="tag">${esc(i.cat || '분류 없음')}</span></div>
       <h2>${esc(i.title)}</h2>
       ${i.note ? `<p class="note">${esc(i.note)}</p>` : ''}
       ${hasVers(i) ? `<div class="vtabs">${i.vers.map((v, k) => `<button class="vt${k === vi(i) ? ' on' : ''}" data-a="ver" data-k="${k}">ver${k + 1}${v.t ? ' · ' + esc(v.t) : ''}</button>`).join('')}</div>` : ''}
       <p class="body${open.has(i.id) ? ' open' : ''}">${isSite(i) ? linkify(b) : esc(b)}</p>
       ${b.split('\n').length > 6 || b.length > 220 ? `<button class="more" data-a="more">${open.has(i.id) ? '접기 ▲' : '펼치기 ▼'}</button>` : ''}
-      ${r ? `<div class="rv"><div class="stars" aria-label="별점 ${r}점"><b>${'★'.repeat(r)}</b>${'☆'.repeat(5 - r)}<small>${r}/5</small></div></div>` : ''}
+      
       <div class="cbtns">
         <button class="copy" data-a="copy">복사</button>
         ${isSite(i) && firstUrl(b) ? `<a href="${esc(firstUrl(b))}" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>` :
@@ -136,7 +136,6 @@ $('list').addEventListener('click', e => {
 });
 fetch('data.json?t=' + Date.now()).then(r => r.json()).then(d => {
   items = (d.items || []).filter(i => i && i.body != null).map(i => ({ ...i, id: String(i.id) }));
-  items.sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0));
   if (d.updated) $('upd').textContent = '마지막 업데이트 ' + new Date(d.updated).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
   render();
 }).catch(() => { $('list').innerHTML = '<div class="empty">OOC를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; });
