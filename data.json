@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-20T19:52:22+00:00",
+ "updated": "2026-12-21T19:52:34+00:00",
  "items": [
+  {
+   "id": "mxwpl1yhl9li",
+   "title": "가챠",
+   "cat": "프롬프트",
+   "note": "",
+   "body": "OOC: 잠시 RP 중단, AI가 대답. 일본의 인기 가챠게임 (앙스타, 프로세카, 뱅드림 부류)에 등장하게 된 {{user}}. {{user}}의 카드 의상, 헤어, 표정, 배경, 포즈 등 전부 {{char}}가 제작하게 된다. 과연 {{char}}가 그린 (혹은 상상한) {{user}}의 5성급 역동적인 카드 일러스트는 과연 어떤 모습일까? 간단히 묘사 후 그 의상을 고른 이유를 짧막하게 출력한다. 설명 이후에는 이미지 생성용 프롬프트로 해당 일러스트를 출력한다. 외형 태그는 제외하고 출력할 것, 절대 예시 그대로 출력하지 않고 형식만 참고해 생성할 것.\n\n예시: [dynamic pose, foreshortening, looking at viewer, pink eyes, short hair, silver hair, hair bun, watermelon motif, striped straw, necklace, frills, pink dress, orange theme, fork, giant food, bubbles, water droplets, backlighting, lens flare, vibrant colors, anime screencap, gacha game art, high contrast, glossy, masterpiece, best quality]\n\n800 단어 이상의 분량으로 출력한다. 모든 내용은 {{char}}와 {{user}}의 성격, 설정, 유저노트 및 로어북 등을 참고할 것."
+  },
   {
    "id": "mxvhkecannn9",
    "title": "{{char}}군 보고 있어?",
